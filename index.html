@@ -2,2017 +2,785 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mystic Charms - Kerala Ornaments</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qatar Institute for Scientific Research Repository</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    * { font-family: 'Inter', sans-serif; }
     :root {
-      --kerala-gold: #caa446;
-      --kerala-maroon: #651222;
-      --kerala-emerald: #0c6b4f;
-      --kerala-ivory: #fffaf1;
-      --kerala-dark: #1a0b0f;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Manrope", sans-serif;
-      background: linear-gradient(180deg, #fffdf8 0%, #fff7ea 40%, #fff 100%);
-      color: #241518;
-    }
-
-    h1, h2, h3, h4, .brand-title {
-      font-family: "Cinzel", serif;
-      letter-spacing: 0.02em;
-    }
-
-    .navbar {
-      background: rgba(26, 11, 15, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(202, 164, 70, 0.35);
-      padding: 0.7rem 0;
-      transition: padding 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.26);
-    }
-
-    .navbar-brand {
-      color: #fff !important;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.95rem;
-    }
-
-    .brand-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
-      border: 2px solid rgba(202, 164, 70, 0.85);
-      object-fit: cover;
-      box-shadow: 0 0 0 5px rgba(202, 164, 70, 0.2);
-      animation: logoFloat 3.8s ease-in-out infinite;
-    }
-
-    .brand-title {
-      font-size: clamp(1.08rem, 2.2vw, 1.35rem);
-      line-height: 1.15;
-    }
-
-    .nav-link {
-      color: #efe5d6 !important;
-      font-weight: 500;
-      position: relative;
-    }
-
-    .nav-link:hover,
-    .nav-link:focus {
-      color: #ffd87a !important;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0.55rem;
-      right: 0.55rem;
-      bottom: 0.15rem;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #ffd87a, transparent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.25s ease;
-    }
-
-    .nav-link:hover::after,
-    .nav-link:focus::after {
-      transform: scaleX(1);
-    }
-
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      position: relative;
-      color: #fff;
-      background:
-        linear-gradient(110deg, rgba(20, 7, 10, 0.85), rgba(101, 18, 34, 0.75)),
-        url("images/earings/ear-1.JPG") center/cover no-repeat;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at top right, rgba(202, 164, 70, 0.25), transparent 42%);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, rgba(255, 255, 255, 0.06), transparent 60%);
-      background-size: 180% 180%;
-      animation: heroSweep 9s linear infinite;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 780px;
-    }
-
-    .hero-sparkles {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hero-sparkles span {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 218, 140, 0.9);
-      box-shadow: 0 0 10px rgba(255, 215, 120, 0.9);
-      animation: sparkle 3.6s ease-in-out infinite;
-    }
-
-    .hero-sparkles span:nth-child(1) { top: 18%; left: 12%; animation-delay: 0s; }
-    .hero-sparkles span:nth-child(2) { top: 30%; left: 78%; animation-delay: 0.8s; }
-    .hero-sparkles span:nth-child(3) { top: 68%; left: 16%; animation-delay: 1.4s; }
-    .hero-sparkles span:nth-child(4) { top: 62%; left: 84%; animation-delay: 2.1s; }
-    .hero-sparkles span:nth-child(5) { top: 42%; left: 55%; animation-delay: 2.7s; }
-    .hero-sparkles span:nth-child(6) { top: 76%; left: 46%; animation-delay: 3.2s; }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 4rem);
-      margin-bottom: 1rem;
-      line-height: 1.1;
-    }
-
-    .hero-sub {
-      font-size: 1.1rem;
-      color: #f2e6d0;
-      margin-bottom: 1.5rem;
-    }
-
-    .btn-lux {
-      background: linear-gradient(120deg, var(--kerala-gold), #f2d17d);
-      color: #2a1604;
-      border: 0;
-      font-weight: 700;
-      padding: 0.78rem 1.4rem;
-      border-radius: 999px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 22px rgba(202, 164, 70, 0.35);
-      animation: ctaPulse 2.8s ease-in-out infinite;
-    }
-
-    .btn-lux:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(202, 164, 70, 0.45);
-    }
-
-    section {
-      scroll-margin-top: 120px;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
-      color: var(--kerala-maroon);
-      margin-bottom: 0.7rem;
-    }
-
-    .section-subtitle {
-      color: #70575d;
-      max-width: 680px;
-      margin: 0 auto 1.8rem;
-    }
-
-    .filter-btns .btn {
-      border-radius: 999px;
-      border: 1px solid #d8ba72;
-      color: var(--kerala-maroon);
-      font-weight: 600;
-      background: #fff;
-    }
-
-    .filter-btns .btn.active,
-    .filter-btns .btn:hover {
-      background: var(--kerala-maroon);
-      color: #fff;
-      border-color: var(--kerala-maroon);
-    }
-
-    .product-card {
-      position: relative;
-      border: 1px solid #ecd9ab;
-      border-radius: 1rem;
-      overflow: hidden;
-      height: 100%;
-      box-shadow: 0 10px 24px rgba(46, 25, 8, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      background: #fff;
-    }
-
-    .product-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      transform: skewX(-12deg);
-      transition: left 0.6s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 18px 36px rgba(46, 25, 8, 0.16);
-    }
-
-    .product-card:hover::before {
-      left: 140%;
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-    }
-
-    .price-tag {
-      color: var(--kerala-emerald);
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-
-    .badge-premium {
-      background: rgba(202, 164, 70, 0.15);
-      color: #5a3a00;
-      border: 1px solid rgba(202, 164, 70, 0.45);
-      font-weight: 600;
-    }
-
-    .feature-box,
-    .why-box,
-    .testimonial-card {
-      background: #fff;
-      border: 1px solid #efdcb0;
-      border-radius: 1rem;
-      box-shadow: 0 8px 20px rgba(46, 25, 8, 0.07);
-    }
-
-    .feature-box {
-      overflow: hidden;
-    }
-
-    .feature-box img {
-      height: 200px;
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .why-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 1rem;
-      font-size: 1.5rem;
-      color: #fff;
-      background: linear-gradient(130deg, var(--kerala-maroon), #962b43);
-    }
-
-    .about-wrap {
-      background: linear-gradient(120deg, #fff, #fff6e8);
-      border: 1px solid #ebd29b;
-      border-radius: 1.1rem;
-      box-shadow: 0 10px 24px rgba(46, 25, 8, 0.08);
-    }
-
-    .about-image-container {
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 1rem;
-      max-width: 100%;
-    }
-
-    .about-image-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .offcanvas {
-      max-width: 500px;
-    }
-
-    .offcanvas-header {
-      background: linear-gradient(120deg, #fff, #fff6e8);
-      border-bottom: 1px solid #ebd29b;
-    }
-
-    .offcanvas-title {
-      color: var(--kerala-maroon);
-      font-family: "Cinzel", serif;
-      font-weight: 600;
-    }
-
-    .product-detail-image {
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 0.75rem;
-    }
-
-    .product-detail-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    #detailSpecs {
-      background: #fffaf1;
-      padding: 1.25rem;
-      border-radius: 0.75rem;
-      border: 1px solid #efdcb0;
-    }
-
-    #detailSpecs h6 {
-      color: var(--kerala-maroon);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      font-family: "Cinzel", serif;
-    }
-
-    #detailSpecs p {
-      color: #5a4a4f;
-      line-height: 1.7;
-      margin-bottom: 0;
-    }
-
-    .testimonial-card {
-      padding: 1.2rem;
-      height: 100%;
-    }
-
-    .quote-icon {
-      color: var(--kerala-gold);
-      font-size: 1.4rem;
-    }
-
-    .contact-wrap {
-      background: linear-gradient(120deg, #fff, #fff7ea);
-      border: 1px solid #ecd5a0;
-      border-radius: 1rem;
-      box-shadow: 0 10px 24px rgba(46, 25, 8, 0.08);
-      padding: 1.5rem;
-    }
-
-    #formMessage {
-      border-radius: 0.75rem;
-      border: none;
-      font-weight: 500;
-    }
-
-    #formMessage.alert-success {
-      background: #d4edda;
-      color: #155724;
-      border-left: 4px solid #28a745;
-    }
-
-    #formMessage.alert-danger {
-      background: #f8d7da;
-      color: #721c24;
-      border-left: 4px solid #dc3545;
-    }
-
-    #submitBtn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-    }
-
-    .form-control {
-      border-radius: 0.7rem;
-      border: 1px solid #dac8a0;
-      padding: 0.72rem 0.85rem;
-    }
-
-    .form-control:focus {
-      border-color: #b28e37;
-      box-shadow: 0 0 0 0.2rem rgba(202, 164, 70, 0.2);
-    }
-
-    .btn-outline-call {
-      border: 1px solid var(--kerala-maroon);
-      color: var(--kerala-maroon);
-      font-weight: 600;
-    }
-
-    .btn-outline-call:hover {
-      background: var(--kerala-maroon);
-      color: #fff;
-    }
-
-    footer {
-      background: var(--kerala-dark);
-      color: #d7c9b3;
-      border-top: 1px solid rgba(202, 164, 70, 0.35);
-    }
-
-    .footer-link {
-      color: #d7c9b3;
-      text-decoration: none;
-    }
-
-    .footer-link:hover {
-      color: #ffe2a3;
-    }
-
-    .social-icons a {
-      color: #f8e8c8;
-      font-size: 1.2rem;
-      margin-right: 0.85rem;
-    }
-
-    .hidden-card {
-      display: none !important;
-    }
-
-    @keyframes logoFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    @keyframes heroSweep {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    @keyframes sparkle {
-      0%, 100% { transform: scale(0.7); opacity: 0.4; }
-      50% { transform: scale(1.35); opacity: 1; }
-    }
-
-    @keyframes ctaPulse {
-      0%, 100% { box-shadow: 0 8px 22px rgba(202, 164, 70, 0.35); }
-      50% { box-shadow: 0 13px 30px rgba(202, 164, 70, 0.5); }
-    }
-
-    @media (max-width: 991.98px) {
-      .navbar {
-        padding: 0.45rem 0;
-      }
-
-      .brand-logo {
-        width: 58px;
-        height: 58px;
-      }
-
-      .hero {
-        min-height: 88vh;
-      }
-
-      .product-card img {
-        height: 200px;
-      }
+      --brand: #970035;
+      --brand-dark: #890030;
+      --navy: #042a3a;
+      --teal-soft: #8acdc0;
+      --teal-bg: #e6f4f1;
+      --sand: #f6f4f1;
+      --border: #d5d7da;
+      --text-secondary: #717680;
+      --text-subtle: #414651;
+      --text-tertiary: #a4a7ae;
     }
   </style>
 </head>
-<body>
-  <header>
-    <nav class="navbar navbar-expand-lg fixed-top">
-      <div class="container">
-        <a class="navbar-brand" href="#home">
-          <img class="brand-logo" src="images/logo.jpeg" alt="Mystic Charms logo" />
-          <span class="brand-title">Mystic Charms</span>
-        </a>
-        <button class="navbar-toggler text-bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-            <li class="nav-item"><a class="nav-link" href="#collections">Collections</a></li>
-            <li class="nav-item"><a class="nav-link" href="#bridal">Bridal Sets</a></li>
-            <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
-            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-          </ul>
+<body class="bg-white text-black overflow-x-hidden">
+
+  <!-- ========== HEADER ========== -->
+  <header class="bg-white border-b border-[var(--border)] px-5 py-5">
+    <div class="max-w-[1440px] mx-auto flex items-center gap-6 h-28">
+
+      <!-- Logo -->
+      <div class="flex-shrink-0 flex items-center gap-2 h-full">
+        <div class="h-16 flex items-center">
+          <div class="flex flex-col leading-tight">
+            <span class="text-[10px] font-semibold tracking-widest text-[var(--brand)] uppercase">دولة قطر</span>
+            <span class="text-xl font-bold text-[var(--brand)]">State of Qatar</span>
+            <span class="text-[11px] text-gray-600 font-medium tracking-wide">NATIONAL ARCHIVES</span>
+          </div>
         </div>
       </div>
-    </nav>
+
+      <div class="w-px self-stretch bg-[var(--border)]"></div>
+
+      <!-- Right side of header -->
+      <div class="flex-1 flex flex-col h-full items-end justify-between py-1">
+
+        <!-- Sub Nav -->
+        <div class="flex items-center gap-6">
+          <!-- Social icons -->
+          <div class="flex items-center gap-2">
+            <!-- Facebook -->
+            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M8.5 2.333H10V0H7.5C5.843 0 5 1.343 5 3v1H3v2.5h2V14h3V6.5h2l.5-2.5H8V3.5c0-.643.257-1.167.5-1.167z" fill="#414651"/>
+              </svg>
+            </button>
+            <!-- LinkedIn -->
+            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M0 1.595C0 .714.73 0 1.63 0h10.74C13.27 0 14 .714 14 1.595v10.81C14 13.286 13.27 14 12.37 14H1.63C.73 14 0 13.286 0 12.405V1.595zM4.326 11.667V5.4H2.18v6.267h2.146zM3.253 4.48c.749 0 1.214-.495 1.214-1.114-.014-.632-.465-1.113-1.2-1.113s-1.214.481-1.214 1.113c0 .62.464 1.114 1.186 1.114h.014zM7.501 11.667V8.2c0-.193.014-.386.07-.524.155-.385.506-.785 1.097-.785.774 0 1.083.59 1.083 1.455v3.32h2.147V8.105c0-1.984-1.06-2.907-2.472-2.907-1.159 0-1.667.647-1.95 1.088H7.5V5.4H5.354c.028.605 0 6.267 0 6.267H7.5z" fill="#414651"/>
+              </svg>
+            </button>
+            <!-- Instagram -->
+            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.26c1.87 0 2.09.007 2.828.041.682.031 1.053.145 1.3.241.326.127.56.279.804.523.245.245.396.478.523.804.096.247.21.618.241 1.3.034.738.041.96.041 2.828s-.007 2.09-.041 2.828c-.031.682-.145 1.053-.241 1.3-.127.326-.278.56-.523.804a2.163 2.163 0 0 1-.804.523c-.247.096-.618.21-1.3.241-.738.034-.96.041-2.828.041s-2.09-.007-2.828-.041c-.682-.031-1.053-.145-1.3-.241a2.163 2.163 0 0 1-.804-.523 2.163 2.163 0 0 1-.523-.804c-.096-.247-.21-.618-.241-1.3C1.27 9.09 1.263 8.868 1.263 7s.007-2.09.041-2.828c.031-.682.145-1.053.241-1.3.127-.326.278-.56.523-.804a2.163 2.163 0 0 1 .804-.523c.247-.096.618-.21 1.3-.241C4.91 1.267 5.132 1.26 7 1.26zM7 0C5.1 0 4.861.008 4.115.042 3.371.076 2.858.195 2.41.37A3.426 3.426 0 0 0 1.17 1.17 3.426 3.426 0 0 0 .37 2.41C.195 2.858.076 3.37.042 4.115.008 4.861 0 5.1 0 7c0 1.9.008 2.139.042 2.885.034.745.153 1.257.328 1.705.18.464.422.857.8 1.24.383.378.776.62 1.24.8.448.175.96.294 1.705.328C4.861 13.992 5.1 14 7 14c1.9 0 2.139-.008 2.885-.042.745-.034 1.257-.153 1.705-.328a3.47 3.47 0 0 0 1.24-.8c.378-.383.62-.776.8-1.24.175-.448.294-.96.328-1.705C13.992 9.139 14 8.9 14 7c0-1.9-.008-2.139-.042-2.885-.034-.745-.153-1.257-.328-1.705a3.47 3.47 0 0 0-.8-1.24 3.47 3.47 0 0 0-1.24-.8C11.142.195 10.63.076 9.885.042 9.139.008 8.9 0 7 0zm0 3.405a3.595 3.595 0 1 0 0 7.19 3.595 3.595 0 0 0 0-7.19zM7 9.333A2.333 2.333 0 1 1 7 4.667 2.333 2.333 0 0 1 7 9.333zm4.575-5.1a.84.84 0 1 1-1.68 0 .84.84 0 0 1 1.68 0z" fill="#414651"/>
+              </svg>
+            </button>
+            <!-- X / Twitter -->
+            <button class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M9.29 0h1.81L7.128 5.086 11.75 12H8.07L5.147 7.8 1.815 12H0L4.182 6.57 -.25 0h3.77L6.312 3.85 9.29 0zm-.636 10.786h1.004L3.4 1.037H2.318l6.336 9.75z" fill="#414651"/>
+              </svg>
+            </button>
+          </div>
+          <div class="w-px h-6 bg-[var(--border)]"></div>
+          <!-- Search -->
+          <button class="w-8 h-8 flex items-center justify-center hover:opacity-70 transition">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="8" cy="8" r="6.5" stroke="#414651" stroke-width="1.5"/>
+              <path d="M13 13l3 3" stroke="#414651" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="w-full h-px bg-[var(--border)]"></div>
+
+        <!-- Main Nav -->
+        <div class="flex items-center gap-10">
+          <nav class="flex items-center gap-8">
+            <a href="#" class="flex items-center gap-1 text-[18px] font-medium text-gray-900 hover:text-[var(--brand)] transition whitespace-nowrap">
+              About us
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="flex items-center gap-1 text-[18px] font-medium text-gray-900 hover:text-[var(--brand)] transition whitespace-nowrap">
+              About GCO
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="flex items-center gap-1 text-[18px] font-medium text-gray-900 hover:text-[var(--brand)] transition whitespace-nowrap">
+              Our Services
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#" class="flex items-center gap-1 text-[18px] font-medium text-gray-900 hover:text-[var(--brand)] transition whitespace-nowrap">
+              Media Center
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </nav>
+          <a href="#" class="flex items-center gap-2 bg-[var(--brand)] text-white text-[16px] font-medium h-12 pl-6 pr-4 rounded-lg hover:bg-[var(--brand-dark)] transition whitespace-nowrap">
+            Contact us
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <section id="home" class="hero">
-    <div class="hero-sparkles" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="container">
-      <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
-        <h1>Pure Elegance of Kerala Ornaments</h1>
-        <p class="hero-sub">Celebrating heritage through trust, timeless craftsmanship, and handcrafted ornament designs from the heart of Kerala.</p>
-        <a href="#collections" class="btn btn-lux">Explore Collections</a>
+  <!-- ========== HERO ========== -->
+  <section class="bg-[var(--brand)] px-20 py-12 relative overflow-hidden min-h-[674px] flex items-center">
+    <div class="max-w-[1440px] mx-auto w-full flex items-center justify-between gap-8 relative z-10">
+      <!-- Hero Text -->
+      <div class="flex-1 min-w-[500px] flex flex-col gap-12">
+        <div class="flex flex-col gap-6">
+          <h1 class="text-white text-[56px] font-semibold leading-[64px] tracking-[-0.32px]">
+            Qatar Institute for<br>Scientific Research<br>Repository
+          </h1>
+          <p class="text-white/90 text-[20px] font-medium leading-[28px] max-w-[560px]">
+            Access high-impact scientific research, technical reports, and peer-reviewed papers from Kuwait's premier research institution.
+          </p>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 bg-white border border-[var(--brand)] text-[var(--brand)] text-[16px] font-medium h-12 pl-6 pr-4 rounded-lg hover:bg-red-50 transition self-start whitespace-nowrap">
+          Contact us
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Hero Geometric Pattern -->
+      <div class="w-[600px] h-[578px] relative flex-shrink-0 overflow-hidden">
+        <!-- Parallelogram tiles -->
+        <div class="absolute inset-0">
+          <div style="position:absolute;width:100%;height:100%;">
+            <!-- Row of diamond/parallelogram shapes using CSS -->
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:580px;height:560px;">
+              <!-- Using skewed divs to mimic the hex/diamond tiling -->
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;opacity:0.9;"></div>
+              <div style="background:rgba(255,255,255,0.15);transform:skewX(-15deg);border-radius:4px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.1) 0,rgba(255,255,255,0.1) 1px,transparent 0,transparent 50%);background-size:8px 8px;"></div>
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;opacity:0.7;"></div>
+              <div style="background:rgba(255,255,255,0.08);transform:skewX(-15deg);border-radius:4px;"></div>
+
+              <div style="background:rgba(255,255,255,0.12);transform:skewX(-15deg);border-radius:4px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.1) 0,rgba(255,255,255,0.1) 1px,transparent 0,transparent 50%);background-size:8px 8px;"></div>
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;"></div>
+              <div style="background:rgba(255,255,255,0.1);transform:skewX(-15deg);border-radius:4px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.1) 0,rgba(255,255,255,0.1) 1px,transparent 0,transparent 50%);background-size:8px 8px;"></div>
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;opacity:0.8;"></div>
+
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;opacity:0.6;"></div>
+              <div style="background:rgba(255,255,255,0.1);transform:skewX(-15deg);border-radius:4px;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.1) 0,rgba(255,255,255,0.1) 1px,transparent 0,transparent 50%);background-size:8px 8px;"></div>
+              <div style="background:#890030;transform:skewX(-15deg);border-radius:4px;"></div>
+              <div style="background:rgba(255,255,255,0.06);transform:skewX(-15deg);border-radius:4px;"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <main>
-    <section id="collections" class="py-5">
-      <div class="container py-2">
-        <div class="text-center mb-4" data-aos="fade-up">
-          <h2 class="section-title">Ornament Collection</h2>
-          <p class="section-subtitle">Explore premium traditional and bridal collections curated for weddings, celebrations, and daily elegance.</p>
+  <!-- ========== QUICK LINKS ========== -->
+  <section class="bg-white px-8 py-[88px] flex justify-center">
+    <div class="max-w-[1440px] w-full flex flex-col gap-10">
+      <h2 class="text-[32px] font-bold leading-[40px] tracking-[-0.32px]">Quick links</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <!-- Card 1: Browse -->
+        <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-6 hover:shadow-md transition">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <path d="M3 6h18M3 12h18M3 18h12" stroke="#970035" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="4" stroke="#970035" stroke-width="2"/>
+              <path d="M27 27l2 2" stroke="#970035" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-[24px] font-semibold leading-[32px] tracking-[-0.32px]">Browse</h3>
+            <p class="text-[18px] font-normal text-[var(--text-secondary)] leading-[26px]">Explore collections by subject,<br>date, or author.</p>
+          </div>
+          <div class="w-8 h-8">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="15" stroke="#970035" stroke-width="2"/>
+              <path d="M13 10l6 6-6 6" stroke="#970035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 filter-btns" data-aos="fade-up" data-aos-delay="120">
-          <button class="btn active" data-filter="all">All</button>
-          <button class="btn" data-filter="earrings">Premium Earrings Collection</button>
-          <button class="btn" data-filter="bracelets">Premium Bracelet Collection</button>
+        <!-- Card 2: Search -->
+        <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-6 hover:shadow-md transition">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <circle cx="13" cy="13" r="9" stroke="#970035" stroke-width="2"/>
+              <path d="M20 20l5 5" stroke="#970035" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-[24px] font-semibold leading-[32px] tracking-[-0.32px]">Search</h3>
+            <p class="text-[18px] font-normal text-[var(--text-secondary)] leading-[26px]">Find research papers by<br>keyword or topic.</p>
+          </div>
+          <div class="w-8 h-8">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="15" stroke="#970035" stroke-width="2"/>
+              <path d="M13 10l6 6-6 6" stroke="#970035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="row g-4" id="productGrid">
-          <!-- Elegant Earrings from images/earings -->
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-1.JPG" alt="Elegant Earrings 1" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #1</h5>
-                <p class="card-text text-secondary">Classic Kerala-style drops with delicate gold work.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #1" data-product-price="₹300" data-product-image="images/earings/ear-1.JPG" data-product-description="Classic Kerala-style drops with delicate gold work." data-product-specs="Handcrafted elegant earrings featuring traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. Made with premium 22K gold with intricate detailing. BIS hallmarked. Pair with traditional or contemporary attire." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-2.JPG" alt="Elegant Earrings 2" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #2</h5>
-                <p class="card-text text-secondary">Temple-inspired jhumkas with timeless appeal.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #2" data-product-price="₹300" data-product-image="images/earings/ear-2.JPG" data-product-description="Temple-inspired jhumkas with timeless appeal." data-product-specs="Stunning temple-inspired jhumkas showcasing authentic Kerala design. Ideal for bridal and festive wear. Crafted in 22K gold with traditional motifs. Lightweight and comfortable for extended wear. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-3.JPG" alt="Elegant Earrings 3" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #3</h5>
-                <p class="card-text text-secondary">Floral motif studs for daily elegance.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #3" data-product-price="₹300" data-product-image="images/earings/ear-3.JPG" data-product-description="Floral motif studs for daily elegance." data-product-specs="Delicate floral motif earrings perfect for everyday wear. Features classic palakka-inspired design in 22K gold. Versatile piece that pairs with both traditional and modern outfits. BIS hallmarked for purity assurance." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-4.JPG" alt="Elegant Earrings 4" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #4</h5>
-                <p class="card-text text-secondary">Statement drops with kasu and filigree work.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #4" data-product-price="₹300" data-product-image="images/earings/ear-4.JPG" data-product-description="Statement drops with kasu and filigree work." data-product-specs="Bold statement earrings featuring traditional kasu (coin) design and fine filigree. A standout piece for receptions and grand celebrations. Handcrafted by skilled Kerala artisans. Premium 22K gold with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-5.JPG" alt="Elegant Earrings 5" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #5</h5>
-                <p class="card-text text-secondary">Heritage design with antique finish.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #5" data-product-price="₹300" data-product-image="images/earings/ear-5.JPG" data-product-description="Heritage design with antique finish." data-product-specs="Antique-finished heritage earrings that evoke classic Kerala nostalgia. Perfect for traditional ceremonies and family occasions. 22K gold with hand-applied antique detailing. Comes with authenticity certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-6.JPG" alt="Elegant Earrings 6" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #6</h5>
-                <p class="card-text text-secondary">Contemporary jhumkas with traditional roots.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #6" data-product-price="₹300" data-product-image="images/earings/ear-6.JPG" data-product-description="Contemporary jhumkas with traditional roots." data-product-specs="A beautiful blend of contemporary style and Kerala tradition. These jhumkas suit both wedding and party wear. Lightweight 22K gold construction. Custom sizing available on request." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-7.JPG" alt="Elegant Earrings 7" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #7</h5>
-                <p class="card-text text-secondary">Bridal-worthy chandeliers with intricate detailing.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #7" data-product-price="₹300" data-product-image="images/earings/ear-7.JPG" data-product-description="Bridal-worthy chandeliers with intricate detailing." data-product-specs="Magnificent chandelier earrings designed for the discerning bride. Layers of gold work with temple and floral motifs. Premium 22K gold, BIS hallmarked. Ideal for the wedding day and reception." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-8.JPG" alt="Elegant Earrings 8" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #8</h5>
-                <p class="card-text text-secondary">Minimalist drops for understated grace.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #8" data-product-price="₹300" data-product-image="images/earings/ear-8.JPG" data-product-description="Minimalist drops for understated grace." data-product-specs="Elegant minimalist drop earrings in 22K gold. Perfect for office, casual outings, or light occasions. Simple yet refined Kerala craftsmanship. Easy to pair with any outfit." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-9.JPG" alt="Elegant Earrings 9" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #9</h5>
-                <p class="card-text text-secondary">Lakshmi motif earrings for blessings and beauty.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #9" data-product-price="₹300" data-product-image="images/earings/ear-9.JPG" data-product-description="Lakshmi motif earrings for blessings and beauty." data-product-specs="Sacred Lakshmi motif earrings symbolising prosperity and grace. Handcrafted in 22K gold with traditional temple jewellery influence. Ideal for weddings and religious ceremonies. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-10.JPG" alt="Elegant Earrings 10" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #10</h5>
-                <p class="card-text text-secondary">Vintage-style hoops with Kerala charm.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #10" data-product-price="₹300" data-product-image="images/earings/ear-10.JPG" data-product-description="Vintage-style hoops with Kerala charm." data-product-specs="Vintage-inspired hoop earrings with subtle Kerala design elements. Versatile for both traditional and fusion wear. 22K gold, comfortable for all-day wear. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-11.JPG" alt="Elegant Earrings 11" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #11</h5>
-                <p class="card-text text-secondary">Palakka-inspired design for festive occasions.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #11" data-product-price="₹300" data-product-image="images/earings/ear-11.JPG" data-product-description="Palakka-inspired design for festive occasions." data-product-specs="Classic palakka (leaf) motif earrings in 22K gold. A traditional favourite for Onam, weddings, and festivals. Handcrafted with attention to detail. Certificate of authenticity and BIS hallmark." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-12.JPG" alt="Elegant Earrings 12" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #12</h5>
-                <p class="card-text text-secondary">Diamond-accented drops for a touch of sparkle.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #12" data-product-price="₹300" data-product-image="images/earings/ear-12.JPG" data-product-description="Diamond-accented drops for a touch of sparkle." data-product-specs="Elegant drop earrings with delicate diamond accents set in 22K gold. Perfect for receptions and evening events. Combines Kerala tradition with modern sparkle. BIS hallmarked gold with certified stones." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-13.JPG" alt="Elegant Earrings 13" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #13</h5>
-                <p class="card-text text-secondary">Double-layer jhumkas with a royal feel.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #13" data-product-price="₹300" data-product-image="images/earings/ear-13.JPG" data-product-description="Double-layer jhumkas with a royal feel." data-product-specs="Stunning double-layer jhumkas that make a statement. Crafted in 22K gold with traditional Kerala patterns. Ideal for the bride or principal guest. Includes authenticity certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-14.JPG" alt="Elegant Earrings 14" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #14</h5>
-                <p class="card-text text-secondary">Pearl and gold combination for timeless elegance.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #14" data-product-price="₹300" data-product-image="images/earings/ear-14.JPG" data-product-description="Pearl and gold combination for timeless elegance." data-product-specs="Timeless pearl and 22K gold earrings. Perfect for weddings and formal events. Natural or cultured pearls with handcrafted gold settings. Elegant and versatile design." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-15.JPG" alt="Elegant Earrings 15" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #15</h5>
-                <p class="card-text text-secondary">Kasu design earrings with a modern twist.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #15" data-product-price="₹300" data-product-image="images/earings/ear-15.JPG" data-product-description="Kasu design earrings with a modern twist." data-product-specs="Traditional kasu (coin) design reimagined for today. 22K gold with clean lines and classic motifs. Suitable for both traditional and contemporary occasions. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-16.JPG" alt="Elegant Earrings 16" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #16</h5>
-                <p class="card-text text-secondary">Bridal chandeliers with layered gold work.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #16" data-product-price="₹300" data-product-image="images/earings/ear-16.JPG" data-product-description="Bridal chandeliers with layered gold work." data-product-specs="Layered chandelier earrings designed for the bride. Multiple tiers of 22K gold with intricate patterns. A showstopper for the wedding day. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-17.JPG" alt="Elegant Earrings 17" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #17</h5>
-                <p class="card-text text-secondary">Delicate studs with traditional engraving.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #17" data-product-price="₹300" data-product-image="images/earings/ear-17.JPG" data-product-description="Delicate studs with traditional engraving." data-product-specs="Refined stud earrings with hand-engraved traditional patterns. 22K gold, perfect for daily wear or understated occasions. Lightweight and comfortable. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-18.JPG" alt="Elegant Earrings 18" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #18</h5>
-                <p class="card-text text-secondary">Statement jhumkas for the modern bride.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #18" data-product-price="₹300" data-product-image="images/earings/ear-18.JPG" data-product-description="Statement jhumkas for the modern bride." data-product-specs="Bold jhumkas that blend tradition with modern flair. 22K gold with striking design. Ideal for the contemporary bride who loves heritage. Authenticity certificate and BIS hallmark." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-19.JPG" alt="Elegant Earrings 19" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #19</h5>
-                <p class="card-text text-secondary">Filigree drops with a vintage aesthetic.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #19" data-product-price="₹300" data-product-image="images/earings/ear-19.JPG" data-product-description="Filigree drops with a vintage aesthetic." data-product-specs="Fine filigree work in 22K gold with a vintage feel. Lightweight and elegant. Perfect for sangeet and mehndi functions. Handcrafted by skilled artisans. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-20.JPG" alt="Elegant Earrings 20" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #20</h5>
-                <p class="card-text text-secondary">Temple jewellery style for auspicious occasions.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #20" data-product-price="₹300" data-product-image="images/earings/ear-20.JPG" data-product-description="Temple jewellery style for auspicious occasions." data-product-specs="Authentic temple jewellery style earrings in 22K gold. Worn for temple visits, weddings, and festivals. Traditional craftsmanship with divine motifs. BIS hallmarked with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-21.JPG" alt="Elegant Earrings 21" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #21</h5>
-                <p class="card-text text-secondary">Elegant hoops with subtle Kerala motifs.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #21" data-product-price="₹300" data-product-image="images/earings/ear-21.JPG" data-product-description="Elegant hoops with subtle Kerala motifs." data-product-specs="Refined hoop earrings with delicate Kerala-inspired motifs in 22K gold. Versatile for daily and occasion wear. Comfortable and lightweight. BIS hallmarked with certificate of authenticity." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-22.JPG" alt="Elegant Earrings 22" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #22</h5>
-                <p class="card-text text-secondary">Multi-tier drops for a dramatic look.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #22" data-product-price="₹300" data-product-image="images/earings/ear-22.JPG" data-product-description="Multi-tier drops for a dramatic look." data-product-specs="Dramatic multi-tier drop earrings in 22K gold. Perfect for grand receptions and wedding functions. Handcrafted with intricate layering. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-23.JPG" alt="Elegant Earrings 23" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #23</h5>
-                <p class="card-text text-secondary">Classic design with a polished finish.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #23" data-product-price="₹300" data-product-image="images/earings/ear-23.JPG" data-product-description="Classic design with a polished finish." data-product-specs="Classic 22K gold earrings with a brilliant polished finish. Timeless design suitable for all occasions. Handcrafted by Kerala artisans. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-24.JPG" alt="Elegant Earrings 24" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #24</h5>
-                <p class="card-text text-secondary">Bridal set matching earrings with ornate design.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #24" data-product-price="₹300" data-product-image="images/earings/ear-24.JPG" data-product-description="Bridal set matching earrings with ornate design." data-product-specs="Ornate earrings designed to pair with bridal necklaces and sets. 22K gold with elaborate traditional work. Perfect for the complete bridal look. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-25.JPG" alt="Elegant Earrings 25" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #25</h5>
-                <p class="card-text text-secondary">Delicate drops with floral and leaf motifs.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #25" data-product-price="₹300" data-product-image="images/earings/ear-25.JPG" data-product-description="Delicate drops with floral and leaf motifs." data-product-specs="Delicate drop earrings featuring floral and palakka motifs in 22K gold. Ideal for sangeet and engagement. Lightweight and elegant. BIS hallmarked with authenticity certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-26.JPG" alt="Elegant Earrings 26" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #26</h5>
-                <p class="card-text text-secondary">Antique finish jhumkas for a vintage look.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #26" data-product-price="₹300" data-product-image="images/earings/ear-26.JPG" data-product-description="Antique finish jhumkas for a vintage look." data-product-specs="Vintage-style jhumkas with antique finish in 22K gold. Perfect for those who love heritage aesthetics. Handcrafted with traditional techniques. Certificate of authenticity." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-27.JPG" alt="Elegant Earrings 27" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #27</h5>
-                <p class="card-text text-secondary">Statement earrings for the fashion-forward bride.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #27" data-product-price="₹300" data-product-image="images/earings/ear-27.JPG" data-product-description="Statement earrings for the fashion-forward bride." data-product-specs="Bold statement earrings in 22K gold for the modern bride. Combines traditional Kerala craft with contemporary style. Ideal for wedding and reception. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-28.JPG" alt="Elegant Earrings 28" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #28</h5>
-                <p class="card-text text-secondary">Simple yet elegant studs for everyday wear.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #28" data-product-price="₹300" data-product-image="images/earings/ear-28.JPG" data-product-description="Simple yet elegant studs for everyday wear." data-product-specs="Understated stud earrings in 22K gold. Perfect for office, casual wear, or as a daily staple. Quality craftsmanship with BIS hallmark. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-29.JPG" alt="Elegant Earrings 29" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #29</h5>
-                <p class="card-text text-secondary">Festive jhumkas with intricate detailing.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #29" data-product-price="₹300" data-product-image="images/earings/ear-29.JPG" data-product-description="Festive jhumkas with intricate detailing." data-product-specs="Festive jhumkas with rich intricate detailing in 22K gold. Perfect for Onam, Vishu, and other celebrations. Handcrafted with care. Authenticity certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-30.JPG" alt="Elegant Earrings 30" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #30</h5>
-                <p class="card-text text-secondary">Elegant drops with a touch of heritage.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #30" data-product-price="₹300" data-product-image="images/earings/ear-30.JPG" data-product-description="Elegant drops with a touch of heritage." data-product-specs="Heritage-inspired drop earrings in 22K gold. Balances tradition with wearability. Suitable for weddings and special events. BIS hallmarked with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-31.JPG" alt="Elegant Earrings 31" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #31</h5>
-                <p class="card-text text-secondary">Traditional design with contemporary comfort.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #31" data-product-price="₹300" data-product-image="images/earings/ear-31.JPG" data-product-description="Traditional design with contemporary comfort." data-product-specs="Traditional Kerala design reworked for comfort in 22K gold. Perfect for long wedding functions. Lightweight and secure. BIS hallmarked. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-32.JPG" alt="Elegant Earrings 32" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #32</h5>
-                <p class="card-text text-secondary">Bridal earrings with ornate gold work.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #32" data-product-price="₹300" data-product-image="images/earings/ear-32.JPG" data-product-description="Bridal earrings with ornate gold work." data-product-specs="Ornate bridal earrings with elaborate 22K gold work. Designed to complement traditional Kerala bridal wear. Handcrafted with precision. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-33.JPG" alt="Elegant Earrings 33" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #33</h5>
-                <p class="card-text text-secondary">Kasu and filigree combination earrings.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #33" data-product-price="₹300" data-product-image="images/earings/ear-33.JPG" data-product-description="Kasu and filigree combination earrings." data-product-specs="Beautiful combination of kasu design and fine filigree in 22K gold. A classic Kerala style for weddings and festivals. BIS hallmarked. Authenticity certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-34.JPG" alt="Elegant Earrings 34" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #34</h5>
-                <p class="card-text text-secondary">Elegant drops for sangeet and mehndi.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #34" data-product-price="₹300" data-product-image="images/earings/ear-34.JPG" data-product-description="Elegant drops for sangeet and mehndi." data-product-specs="Perfect earrings for sangeet and mehndi functions. 22K gold with a balance of sparkle and tradition. Lightweight for all-night wear. BIS hallmarked with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-35.JPG" alt="Elegant Earrings 35" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #35</h5>
-                <p class="card-text text-secondary">Floral jhumkas with a delicate appeal.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #35" data-product-price="₹300" data-product-image="images/earings/ear-35.JPG" data-product-description="Floral jhumkas with a delicate appeal." data-product-specs="Delicate floral jhumkas in 22K gold. Ideal for engagement and pre-wedding events. Handcrafted with traditional motifs. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-36.JPG" alt="Elegant Earrings 36" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #36</h5>
-                <p class="card-text text-secondary">Statement piece for the main wedding day.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #36" data-product-price="₹300" data-product-image="images/earings/ear-36.JPG" data-product-description="Statement piece for the main wedding day." data-product-specs="A statement piece designed for the main wedding day. 22K gold with bold traditional design. Pairs beautifully with heavy necklaces. BIS hallmarked. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-37.JPG" alt="Elegant Earrings 37" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #37</h5>
-                <p class="card-text text-secondary">Classic studs with engraved motifs.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #37" data-product-price="₹300" data-product-image="images/earings/ear-37.JPG" data-product-description="Classic studs with engraved motifs." data-product-specs="Classic stud earrings with hand-engraved traditional motifs in 22K gold. Versatile for daily and occasion wear. BIS hallmarked. Certificate of authenticity." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-38.JPG" alt="Elegant Earrings 38" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #38</h5>
-                <p class="card-text text-secondary">Chandelier style for grand occasions.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #38" data-product-price="₹300" data-product-image="images/earings/ear-38.JPG" data-product-description="Chandelier style for grand occasions." data-product-specs="Grand chandelier-style earrings in 22K gold for receptions and major events. Layered design with traditional Kerala aesthetics. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-39.JPG" alt="Elegant Earrings 39" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #39</h5>
-                <p class="card-text text-secondary">Vintage-inspired drops with antique charm.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #39" data-product-price="₹300" data-product-image="images/earings/ear-39.JPG" data-product-description="Vintage-inspired drops with antique charm." data-product-specs="Vintage-inspired drop earrings with antique finish in 22K gold. Perfect for those who love heirloom-style jewellery. BIS hallmarked. Authenticity certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-40.JPG" alt="Elegant Earrings 40" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #40</h5>
-                <p class="card-text text-secondary">Traditional jhumkas with a polished look.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #40" data-product-price="₹300" data-product-image="images/earings/ear-40.JPG" data-product-description="Traditional jhumkas with a polished look." data-product-specs="Traditional jhumkas with a brilliant polished finish in 22K gold. Ideal for weddings and festivals. Handcrafted by Kerala artisans. Certificate of authenticity." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-41.JPG" alt="Elegant Earrings 41" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #41</h5>
-                <p class="card-text text-secondary">Elegant design for engagement and wedding.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #41" data-product-price="₹300" data-product-image="images/earings/ear-41.JPG" data-product-description="Elegant design for engagement and wedding." data-product-specs="Elegant 22K gold earrings perfect for engagement and wedding events. Combines traditional Kerala craftsmanship with timeless design. BIS hallmarked. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-42.JPG" alt="Elegant Earrings 42" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #42</h5>
-                <p class="card-text text-secondary">Refined drops with heritage motifs.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #42" data-product-price="₹300" data-product-image="images/earings/ear-42.JPG" data-product-description="Refined drops with heritage motifs." data-product-specs="Refined drop earrings with heritage motifs in 22K gold. Suitable for traditional and semi-formal occasions. Handcrafted with care. BIS hallmarked with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-44.JPG" alt="Elegant Earrings 44" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #44</h5>
-                <p class="card-text text-secondary">Bridal-worthy design with intricate patterns.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #44" data-product-price="₹300" data-product-image="images/earings/ear-44.JPG" data-product-description="Bridal-worthy design with intricate patterns." data-product-specs="Bridal-worthy earrings with intricate patterns in 22K gold. A perfect match for traditional Kerala bridal attire. Certificate of authenticity included. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-45.JPG" alt="Elegant Earrings 45" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #45</h5>
-                <p class="card-text text-secondary">Festive earrings with traditional flair.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #45" data-product-price="₹300" data-product-image="images/earings/ear-45.JPG" data-product-description="Festive earrings with traditional flair." data-product-specs="Festive earrings with traditional Kerala flair in 22K gold. Ideal for Onam, Vishu, and family celebrations. Handcrafted by skilled artisans. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-46.JPG" alt="Elegant Earrings 46" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #46</h5>
-                <p class="card-text text-secondary">Classic jhumkas with a modern sensibility.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #46" data-product-price="₹300" data-product-image="images/earings/ear-46.JPG" data-product-description="Classic jhumkas with a modern sensibility." data-product-specs="Classic jhumkas reimagined with a modern sensibility in 22K gold. Perfect for the contemporary bride. BIS hallmarked. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/ear-49.JPG" alt="Elegant Earrings 49" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #49</h5>
-                <p class="card-text text-secondary">Layered design for a luxurious look.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #49" data-product-price="₹300" data-product-image="images/earings/ear-49.JPG" data-product-description="Layered design for a luxurious look." data-product-specs="Layered earrings in 22K gold for a luxurious look. Ideal for receptions and grand events. Traditional Kerala craftsmanship. BIS hallmarked with certificate." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/earings/ear-50.JPG" alt="Elegant Earrings 50" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #50</h5>
-                <p class="card-text text-secondary">Timeless studs with subtle detailing.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #50" data-product-price="₹300" data-product-image="images/earings/ear-50.JPG" data-product-description="Timeless studs with subtle detailing." data-product-specs="Timeless stud earrings with subtle traditional detailing in 22K gold. Perfect for daily wear or understated occasions. Certificate of authenticity. BIS hallmarked." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/earings/ear-51.JPG" alt="Elegant Earrings 51" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #51</h5>
-                <p class="card-text text-secondary">Statement drops for special occasions.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #51" data-product-price="₹300" data-product-image="images/earings/ear-51.JPG" data-product-description="Statement drops for special occasions." data-product-specs="Statement drop earrings in 22K gold for special occasions. Combines traditional design with impactful style. Handcrafted with precision. Certificate included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/earings/ear-52.JPG" alt="Elegant Earrings 52" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings #52</h5>
-                <p class="card-text text-secondary">Premium design for the discerning buyer.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings #52" data-product-price="₹300" data-product-image="images/earings/ear-52.JPG" data-product-description="Premium design for the discerning buyer." data-product-specs="Premium 22K gold earrings for the discerning buyer. Exquisite Kerala craftsmanship with attention to every detail. BIS hallmarked. Certificate of authenticity included." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="earrings" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/earings/e0c68069-607b-4d78-925c-acf104fbca80.JPG" alt="Elegant Earrings Special" />
-              <div class="card-body">
-                <h5 class="card-title">Elegant Earrings Special</h5>
-                <p class="card-text text-secondary">Exclusive design from our Elegant Earrings collection.</p>
-                <p class="price-tag mb-3">₹300</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Elegant Earrings Special" data-product-price="₹300" data-product-image="images/earings/e0c68069-607b-4d78-925c-acf104fbca80.JPG" data-product-description="Exclusive design from our Elegant Earrings collection." data-product-specs="An exclusive piece from our Elegant Earrings collection. Handcrafted in 22K gold with traditional Kerala artistry. Perfect for weddings and milestone celebrations. BIS hallmarked with certificate of authenticity." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <!-- Premium Bracelet Collection from images/brancelet -->
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-1.jpg" alt="Premium Bracelet 1" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #1</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #1" data-product-price="₹400" data-product-image="images/brancelet/bracelet-1.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-2.jpg" alt="Premium Bracelet 2" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #2</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #2" data-product-price="₹400" data-product-image="images/brancelet/bracelet-2.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-3.jpg" alt="Premium Bracelet 3" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #3</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #3" data-product-price="₹400" data-product-image="images/brancelet/bracelet-3.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-4.jpg" alt="Premium Bracelet 4" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #4</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #4" data-product-price="₹400" data-product-image="images/brancelet/bracelet-4.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-5.jpg" alt="Premium Bracelet 5" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #5</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #5" data-product-price="₹400" data-product-image="images/brancelet/bracelet-5.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-6.jpg" alt="Premium Bracelet 6" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #6</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #6" data-product-price="₹400" data-product-image="images/brancelet/bracelet-6.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-7.jpg" alt="Premium Bracelet 7" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #7</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #7" data-product-price="₹400" data-product-image="images/brancelet/bracelet-7.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-8.jpg" alt="Premium Bracelet 8" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #8</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #8" data-product-price="₹400" data-product-image="images/brancelet/bracelet-8.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-9.jpg" alt="Premium Bracelet 9" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #9</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #9" data-product-price="₹400" data-product-image="images/brancelet/bracelet-9.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-10.jpg" alt="Premium Bracelet 10" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #10</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #10" data-product-price="₹400" data-product-image="images/brancelet/bracelet-10.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-11.jpg" alt="Premium Bracelet 11" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #11</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #11" data-product-price="₹400" data-product-image="images/brancelet/bracelet-11.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-12.jpg" alt="Premium Bracelet 12" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #12</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #12" data-product-price="₹400" data-product-image="images/brancelet/bracelet-12.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-13.jpg" alt="Premium Bracelet 13" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #13</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #13" data-product-price="₹400" data-product-image="images/brancelet/bracelet-13.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-14.jpg" alt="Premium Bracelet 14" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #14</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #14" data-product-price="₹400" data-product-image="images/brancelet/bracelet-14.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-15.jpg" alt="Premium Bracelet 15" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #15</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #15" data-product-price="₹400" data-product-image="images/brancelet/bracelet-15.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-16.jpg" alt="Premium Bracelet 16" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #16</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #16" data-product-price="₹400" data-product-image="images/brancelet/bracelet-16.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-17.jpg" alt="Premium Bracelet 17" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #17</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #17" data-product-price="₹400" data-product-image="images/brancelet/bracelet-17.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-18.jpg" alt="Premium Bracelet 18" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #18</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #18" data-product-price="₹400" data-product-image="images/brancelet/bracelet-18.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-19.jpg" alt="Premium Bracelet 19" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #19</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #19" data-product-price="₹400" data-product-image="images/brancelet/bracelet-19.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-20.jpg" alt="Premium Bracelet 20" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #20</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #20" data-product-price="₹400" data-product-image="images/brancelet/bracelet-20.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-21.jpg" alt="Premium Bracelet 21" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #21</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #21" data-product-price="₹400" data-product-image="images/brancelet/bracelet-21.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-22.jpg" alt="Premium Bracelet 22" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #22</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #22" data-product-price="₹400" data-product-image="images/brancelet/bracelet-22.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-23.jpg" alt="Premium Bracelet 23" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #23</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #23" data-product-price="₹400" data-product-image="images/brancelet/bracelet-23.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-24.jpg" alt="Premium Bracelet 24" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #24</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #24" data-product-price="₹400" data-product-image="images/brancelet/bracelet-24.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-25.jpg" alt="Premium Bracelet 25" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #25</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #25" data-product-price="₹400" data-product-image="images/brancelet/bracelet-25.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-26.jpg" alt="Premium Bracelet 26" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #26</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #26" data-product-price="₹400" data-product-image="images/brancelet/bracelet-26.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-27.jpg" alt="Premium Bracelet 27" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #27</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #27" data-product-price="₹400" data-product-image="images/brancelet/bracelet-27.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-28.jpg" alt="Premium Bracelet 28" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #28</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #28" data-product-price="₹400" data-product-image="images/brancelet/bracelet-28.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-29.jpg" alt="Premium Bracelet 29" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #29</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #29" data-product-price="₹400" data-product-image="images/brancelet/bracelet-29.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-30.jpg" alt="Premium Bracelet 30" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #30</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #30" data-product-price="₹400" data-product-image="images/brancelet/bracelet-30.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-31.jpg" alt="Premium Bracelet 31" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #31</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #31" data-product-price="₹400" data-product-image="images/brancelet/bracelet-31.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-32.jpg" alt="Premium Bracelet 32" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #32</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #32" data-product-price="₹400" data-product-image="images/brancelet/bracelet-32.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-33.jpg" alt="Premium Bracelet 33" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #33</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #33" data-product-price="₹400" data-product-image="images/brancelet/bracelet-33.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-34.jpg" alt="Premium Bracelet 34" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #34</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #34" data-product-price="₹400" data-product-image="images/brancelet/bracelet-34.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-35.jpg" alt="Premium Bracelet 35" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #35</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #35" data-product-price="₹400" data-product-image="images/brancelet/bracelet-35.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-36.jpg" alt="Premium Bracelet 36" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #36</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #36" data-product-price="₹400" data-product-image="images/brancelet/bracelet-36.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-37.jpg" alt="Premium Bracelet 37" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #37</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #37" data-product-price="₹400" data-product-image="images/brancelet/bracelet-37.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-38.jpg" alt="Premium Bracelet 38" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #38</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #38" data-product-price="₹400" data-product-image="images/brancelet/bracelet-38.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-39.jpg" alt="Premium Bracelet 39" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #39</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #39" data-product-price="₹400" data-product-image="images/brancelet/bracelet-39.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-40.jpg" alt="Premium Bracelet 40" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #40</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #40" data-product-price="₹400" data-product-image="images/brancelet/bracelet-40.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-41.jpg" alt="Premium Bracelet 41" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #41</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #41" data-product-price="₹400" data-product-image="images/brancelet/bracelet-41.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-42.jpg" alt="Premium Bracelet 42" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #42</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #42" data-product-price="₹400" data-product-image="images/brancelet/bracelet-42.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-43.jpg" alt="Premium Bracelet 43" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #43</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #43" data-product-price="₹400" data-product-image="images/brancelet/bracelet-43.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-44.jpg" alt="Premium Bracelet 44" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #44</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #44" data-product-price="₹400" data-product-image="images/brancelet/bracelet-44.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-45.jpg" alt="Premium Bracelet 45" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #45</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #45" data-product-price="₹400" data-product-image="images/brancelet/bracelet-45.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="60">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-46.jpg" alt="Premium Bracelet 46" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #46</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #46" data-product-price="₹400" data-product-image="images/brancelet/bracelet-46.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="120">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-47.jpg" alt="Premium Bracelet 47" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #47</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #47" data-product-price="₹400" data-product-image="images/brancelet/bracelet-47.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-4 col-xl-3 product-item" data-category="bracelets" data-aos="fade-up" data-aos-delay="180">
-            <article class="product-card card">
-              <img src="images/brancelet/bracelet-48.jpg" alt="Premium Bracelet 48" />
-              <div class="card-body">
-                <h5 class="card-title">Premium Bracelet #48</h5>
-                <p class="card-text text-secondary">Handcrafted bracelet from our Premium Bracelet Collection.</p>
-                <p class="price-tag mb-3">₹400</p>
-                <button class="btn btn-lux btn-sm view-details-btn" data-product-title="Premium Bracelet #48" data-product-price="₹400" data-product-image="images/brancelet/bracelet-48.jpg" data-product-description="Handcrafted bracelet from our Premium Bracelet Collection." data-product-specs="Elegant bracelet from our Premium Bracelet Collection. Handcrafted with traditional Kerala gold craftsmanship. Perfect for weddings, festivals, and special occasions. ₹300 and availability." data-bs-toggle="offcanvas" data-bs-target="#productDetailsOffcanvas">View Details</button>
-              </div>
-            </article>
+        <!-- Card 3: Submit -->
+        <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-6 hover:shadow-md transition">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <rect x="4" y="4" width="18" height="22" rx="2" stroke="#970035" stroke-width="2"/>
+              <path d="M8 11h10M8 15h10M8 19h6" stroke="#970035" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="5" fill="#970035"/>
+              <path d="M22 24l2 2 3-3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-[24px] font-semibold leading-[32px] tracking-[-0.32px]">Submit</h3>
+            <p class="text-[18px] font-normal text-[var(--text-secondary)] leading-[26px]">Upload your research to<br>the repository.</p>
+          </div>
+          <div class="w-8 h-8">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="15" stroke="#970035" stroke-width="2"/>
+              <path d="M13 10l6 6-6 6" stroke="#970035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
         </div>
+
+        <!-- Card 4: Collaborate -->
+        <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-6 hover:shadow-md transition">
+          <div class="w-10 h-10 flex items-center justify-center">
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+              <circle cx="10" cy="10" r="5" stroke="#970035" stroke-width="2"/>
+              <circle cx="22" cy="10" r="5" stroke="#970035" stroke-width="2"/>
+              <path d="M4 24c0-3.314 2.686-6 6-6h10c3.314 0 6 2.686 6 6" stroke="#970035" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="text-[24px] font-semibold leading-[32px] tracking-[-0.32px]">Collaborate</h3>
+            <p class="text-[18px] font-normal text-[var(--text-secondary)] leading-[26px]">Connect with researchers<br>and institutions.</p>
+          </div>
+          <div class="w-8 h-8">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="15" stroke="#970035" stroke-width="2"/>
+              <path d="M13 10l6 6-6 6" stroke="#970035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="py-5 bg-white">
-      <div class="container py-2">
-        <div class="text-center mb-4" data-aos="fade-up">
-          <h2 class="section-title">Featured Collections</h2>
-          <p class="section-subtitle">Traditional Kerala styles curated with modern finesse.</p>
+  <!-- ========== LATEST RESEARCH PAPERS ========== -->
+  <section class="bg-[var(--sand)] px-8 py-[88px] flex justify-center">
+    <div class="max-w-[1440px] w-full flex flex-col gap-12">
+
+      <!-- Header -->
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between flex-wrap gap-8">
+          <h2 class="flex-1 text-[32px] font-bold leading-[40px] tracking-[-0.32px]">Latest Research Papers</h2>
+          <a href="#" class="flex items-center gap-2 text-[16px] font-medium text-[var(--brand)] h-12 pl-6 pr-4 rounded-lg hover:bg-red-50 transition whitespace-nowrap">
+            View all
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
         </div>
-
-        <div class="row g-4">
-          <div class="col-md-4" data-aos="zoom-in">
-            <div class="feature-box h-100">
-              <img src="images/earings/ear-7.JPG" alt="Heritage Collection - Kerala earrings" />
-              <div class="p-3">
-                <span class="badge badge-premium mb-2">New</span>
-                <h5 class="mb-2">Heritage Collection</h5>
-                <p class="text-secondary mb-0">Inspired by palakka and kasu motifs from classic Kerala weddings.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
-            <div class="feature-box h-100">
-              <img src="images/brancelet/bracelet-10.jpg" alt="Elegance Series - Premium bracelets" />
-              <div class="p-3">
-                <span class="badge badge-premium mb-2">Trending</span>
-                <h5 class="mb-2">Elegance Series</h5>
-                <p class="text-secondary mb-0">Contemporary sparkle crafted for engagements and evening events.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-md-4" data-aos="zoom-in" data-aos-delay="180">
-            <div class="feature-box h-100">
-              <img src="images/earings/ear-52.JPG" alt="Royal Bridal Edit - Premium earrings" />
-              <div class="p-3">
-                <span class="badge badge-premium mb-2">Bridal Special</span>
-                <h5 class="mb-2">Royal Bridal Edit</h5>
-                <p class="text-secondary mb-0">Full ceremonial sets handcrafted for unforgettable Kerala weddings.</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="text-[18px] text-[var(--text-subtle)] leading-[26px] tracking-[-0.32px]">
+          The Qatar National Archive is a building in Doha supervises documents
+        </p>
       </div>
-    </section>
 
-    <section class="py-5" id="why">
-      <div class="container py-2">
-        <div class="text-center mb-4" data-aos="fade-up">
-          <h2 class="section-title">Why Choose Us</h2>
-          <p class="section-subtitle">Built on authenticity, trust, and precision craftsmanship.</p>
-        </div>
+      <!-- Research Cards -->
+      <div class="flex flex-col gap-10">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
 
-        <div class="row g-4">
-          <div class="col-sm-6 col-lg-3" data-aos="fade-up">
-            <div class="why-box h-100 p-3 text-center">
-              <div class="why-icon"><i class="bi bi-patch-check"></i></div>
-              <h6>Purity Certified</h6>
-              <p class="text-secondary mb-0">BIS hallmarked jewellery with guaranteed purity.</p>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
-            <div class="why-box h-100 p-3 text-center">
-              <div class="why-icon"><i class="bi bi-shield-check"></i></div>
-              <h6>Trusted Kerala Jewellers</h6>
-              <p class="text-secondary mb-0">Generations of loyal customers across Kerala.</p>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="140">
-            <div class="why-box h-100 p-3 text-center">
-              <div class="why-icon"><i class="bi bi-gem"></i></div>
-              <h6>Custom Designs Available</h6>
-              <p class="text-secondary mb-0">Personalized ornaments crafted to your style.</p>
-            </div>
-          </div>
-
-          <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-            <div class="why-box h-100 p-3 text-center">
-              <div class="why-icon"><i class="bi bi-hourglass-split"></i></div>
-              <h6>Years of Craftsmanship</h6>
-              <p class="text-secondary mb-0">Traditional artistry refined through decades.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="py-5 bg-white">
-      <div class="container py-2">
-        <div class="about-wrap p-4 p-lg-5" data-aos="fade-up">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-6">
-              <h2 class="section-title mb-3">About Us</h2>
-              <p class="text-secondary mb-3">Mystic Charms is a family-owned Kerala jewellery house that honours tradition while delivering exceptional quality. Our artisans blend heritage craftsmanship with modern precision to create ornaments that carry emotion, legacy, and beauty.</p>
-              <p class="text-secondary mb-0">From bridal collections to daily elegance, every piece is crafted with trust, transparency, and deep respect for Kerala's cultural roots.</p>
-            </div>
-            <div class="col-lg-6">
-              <div class="about-image-container">
-                <img class="img-fluid rounded-4 shadow" src="images/earings/ear-1.JPG" alt="Kerala family jewellery craftsmanship" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="testimonials" class="py-5">
-      <div class="container py-2">
-        <div class="text-center mb-4" data-aos="fade-up">
-          <h2 class="section-title">Testimonials</h2>
-          <p class="section-subtitle">What our customers say about their Mystic Charms experience.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-4" data-aos="fade-up">
-            <article class="testimonial-card">
-              <i class="bi bi-quote quote-icon"></i>
-              <p class="text-secondary mt-2">The bridal collection was absolutely stunning. The craftsmanship felt authentic and premium.</p>
-              <h6 class="mb-0">Anjana Nair</h6>
-              <small class="text-muted">Kochi</small>
-            </article>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
-            <article class="testimonial-card">
-              <i class="bi bi-quote quote-icon"></i>
-              <p class="text-secondary mt-2">Transparent pricing, courteous staff, and beautiful Kerala-style ornaments. Highly recommended.</p>
-              <h6 class="mb-0">Sreelekha Menon</h6>
-              <small class="text-muted">Thrissur</small>
-            </article>
-          </div>
-          <div class="col-md-4" data-aos="fade-up" data-aos-delay="180">
-            <article class="testimonial-card">
-              <i class="bi bi-quote quote-icon"></i>
-              <p class="text-secondary mt-2">Our family has trusted Mystic Charms for years. Their custom pieces are always perfect.</p>
-              <h6 class="mb-0">Arjun Varma</h6>
-              <small class="text-muted">Thiruvananthapuram</small>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="py-5 bg-white">
-      <div class="container py-2">
-        <div class="text-center mb-4" data-aos="fade-up">
-          <h2 class="section-title">Contact Us</h2>
-          <p class="section-subtitle">Reach us for purchase details, custom orders, and bridal consultations.</p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-7" data-aos="fade-right">
-            <div class="contact-wrap">
-              <form id="contactForm" action="https://formsubmit.co/jithinraj.k97@gmail.com" method="POST">
-                <input type="hidden" name="_subject" value="New Enquiry from Mystic Charms Website">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="">
-                <div id="formMessage" class="alert d-none mb-3" role="alert"></div>
-                <div class="row g-3">
-                  <div class="col-md-6">
-                    <label class="form-label" for="name">Name</label>
-                    <input class="form-control" type="text" id="name" name="name" placeholder="Your name" required />
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label" for="phone">Phone</label>
-                    <input class="form-control" type="tel" id="phone" name="phone" placeholder="+91" required />
-                  </div>
-                  <div class="col-12">
-                    <label class="form-label" for="email">Email</label>
-                    <input class="form-control" type="email" id="email" name="email" placeholder="you@example.com" required />
-                  </div>
-                  <div class="col-12">
-                    <label class="form-label" for="message">Message</label>
-                    <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell us what you're looking for" required></textarea>
-                  </div>
-                  <div class="col-12">
-                    <button class="btn btn-lux" type="submit" id="submitBtn">
-                      <span class="spinner-border spinner-border-sm d-none me-2" role="status" aria-hidden="true"></span>
-                      Send Enquiry
-                    </button>
+          <!-- Research Card -->
+          <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-5 hover:shadow-md transition">
+            <div class="flex gap-4 items-start">
+              <!-- Info -->
+              <div class="flex-1 flex flex-col gap-8">
+                <!-- Status badge -->
+                <span class="inline-flex items-center bg-[var(--teal-soft)] text-black text-[12px] font-semibold uppercase tracking-[0.8px] px-2 py-1 rounded self-start">
+                  Journal Article
+                </span>
+                <!-- Content -->
+                <div class="flex flex-col gap-2">
+                  <p class="text-[16px] text-[var(--text-subtle)] leading-[24px]">Oct 24, 2023</p>
+                  <div class="flex flex-col gap-3">
+                    <h3 class="text-[24px] font-medium leading-[32px] text-[var(--brand)] tracking-[-0.32px] line-clamp-2">
+                      Deep Learning Approaches for Genomic Sequence Analysis
+                    </h3>
+                    <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                      This study explores novel deep neural network architectures specifically designed for genomic sequence analysis and pattern recognition.
+                    </p>
                   </div>
                 </div>
-              </form>
+              </div>
+              <!-- Thumbnail -->
+              <div class="w-[188px] h-[188px] flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                <div class="w-full h-full bg-gradient-to-br from-[var(--teal-bg)] to-[var(--teal-soft)] flex items-center justify-center">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect x="8" y="6" width="28" height="36" rx="3" fill="#8acdc0" stroke="#42a89e" stroke-width="1.5"/>
+                    <path d="M14 16h20M14 22h20M14 28h14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <!-- Divider -->
+            <div class="w-full h-px bg-[var(--border)]"></div>
+            <!-- Metadata -->
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="#717680" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">Lama Albanna</span>
+                <span class="text-[14px] text-[var(--text-secondary)]">•</span>
+                <span class="text-[16px] text-[var(--text-secondary)] truncate">School of Sociology</span>
+              </div>
+              <div class="flex items-center gap-6 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5.5" stroke="#717680" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="#717680" stroke-width="1.5"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">1.2k views</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4" stroke="#717680" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16h12" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)]">450</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-lg-5" data-aos="fade-left">
-            <div class="contact-wrap h-100 d-flex flex-column justify-content-between">
-              <div>
-                <h5 class="mb-3">Visit Our Kerala Showroom</h5>
-                <p class="text-secondary mb-2"><i class="bi bi-geo-alt-fill me-2"></i>M.G. Road, Thrissur, Kerala - 680001</p>
-                <p class="text-secondary mb-2"><i class="bi bi-telephone-fill me-2"></i>+91 98765 43210</p>
-                <p class="text-secondary mb-4"><i class="bi bi-envelope-fill me-2"></i>care@mysticcharms.in</p>
+          <!-- Research Card 2 -->
+          <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-5 hover:shadow-md transition">
+            <div class="flex gap-4 items-start">
+              <div class="flex-1 flex flex-col gap-8">
+                <span class="inline-flex items-center bg-[var(--teal-soft)] text-black text-[12px] font-semibold uppercase tracking-[0.8px] px-2 py-1 rounded self-start">
+                  Thesis
+                </span>
+                <div class="flex flex-col gap-2">
+                  <p class="text-[16px] text-[var(--text-subtle)] leading-[24px]">Nov 10, 2023</p>
+                  <div class="flex flex-col gap-3">
+                    <h3 class="text-[24px] font-medium leading-[32px] text-[var(--brand)] tracking-[-0.32px] line-clamp-2">
+                      Sustainable Energy Solutions in the Gulf Region
+                    </h3>
+                    <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                      An investigation into renewable energy adoption and policy frameworks across Gulf Cooperation Council countries.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div class="d-flex flex-wrap gap-2">
-                <a class="btn btn-success" href="https://wa.me/919876543210" target="_blank" rel="noopener">
-                  <i class="bi bi-whatsapp me-1"></i> WhatsApp
-                </a>
-                <a class="btn btn-outline-call" href="tel:+919876543210">
-                  <i class="bi bi-telephone-outbound me-1"></i> Call Now
-                </a>
+              <div class="w-[188px] h-[188px] flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                <div class="w-full h-full bg-gradient-to-br from-amber-50 to-amber-200 flex items-center justify-center">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="16" stroke="#d97706" stroke-width="2" fill="none"/>
+                    <path d="M24 10v6M24 32v6M10 24h6M32 24h6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="24" cy="24" r="5" fill="#fbbf24"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-px bg-[var(--border)]"></div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="#717680" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">Ahmed Al-Rashid</span>
+                <span class="text-[14px] text-[var(--text-secondary)]">•</span>
+                <span class="text-[16px] text-[var(--text-secondary)] truncate">Energy Sciences Dept.</span>
+              </div>
+              <div class="flex items-center gap-6 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5.5" stroke="#717680" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="#717680" stroke-width="1.5"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">2.8k views</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4" stroke="#717680" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16h12" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)]">812</span>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="py-4">
-    <div class="container">
-      <div class="row g-3 align-items-center">
-        <div class="col-lg-4">
-          <h6 class="mb-1">Mystic Charms</h6>
-          <small>Kerala-owned traditional and premium jewellery house.</small>
+          <!-- Research Card 3 -->
+          <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-5 hover:shadow-md transition">
+            <div class="flex gap-4 items-start">
+              <div class="flex-1 flex flex-col gap-8">
+                <span class="inline-flex items-center bg-purple-200 text-purple-900 text-[12px] font-semibold uppercase tracking-[0.8px] px-2 py-1 rounded self-start">
+                  Under Review
+                </span>
+                <div class="flex flex-col gap-2">
+                  <p class="text-[16px] text-[var(--text-subtle)] leading-[24px]">Dec 5, 2023</p>
+                  <div class="flex flex-col gap-3">
+                    <h3 class="text-[24px] font-medium leading-[32px] text-[var(--brand)] tracking-[-0.32px] line-clamp-2">
+                      AI-Powered Medical Diagnostics in Developing Countries
+                    </h3>
+                    <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                      Examining the viability and ethical considerations of deploying AI diagnostic tools in resource-limited healthcare settings.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="w-[188px] h-[188px] flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                <div class="w-full h-full bg-gradient-to-br from-purple-50 to-purple-200 flex items-center justify-center">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect x="10" y="10" width="28" height="28" rx="4" stroke="#7c3aed" stroke-width="2" fill="none"/>
+                    <path d="M24 18v12M18 24h12" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-px bg-[var(--border)]"></div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="#717680" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">Sara Al-Mahmoud</span>
+                <span class="text-[14px] text-[var(--text-secondary)]">•</span>
+                <span class="text-[16px] text-[var(--text-secondary)] truncate">Medical Sciences</span>
+              </div>
+              <div class="flex items-center gap-6 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5.5" stroke="#717680" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="#717680" stroke-width="1.5"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">945 views</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4" stroke="#717680" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16h12" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)]">234</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Research Card 4 -->
+          <div class="bg-white border border-[var(--border)] rounded-lg p-10 flex flex-col gap-5 hover:shadow-md transition">
+            <div class="flex gap-4 items-start">
+              <div class="flex-1 flex flex-col gap-8">
+                <span class="inline-flex items-center bg-blue-100 text-blue-900 text-[12px] font-semibold uppercase tracking-[0.8px] px-2 py-1 rounded self-start">
+                  Published
+                </span>
+                <div class="flex flex-col gap-2">
+                  <p class="text-[16px] text-[var(--text-subtle)] leading-[24px]">Jan 18, 2024</p>
+                  <div class="flex flex-col gap-3">
+                    <h3 class="text-[24px] font-medium leading-[32px] text-[var(--brand)] tracking-[-0.32px] line-clamp-2">
+                      Climate Change Impact on Qatari Marine Ecosystems
+                    </h3>
+                    <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                      A longitudinal study of coral reef degradation and marine biodiversity changes in the Arabian Gulf over 20 years.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="w-[188px] h-[188px] flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                <div class="w-full h-full bg-gradient-to-br from-blue-50 to-blue-200 flex items-center justify-center">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <path d="M8 32c4-8 8-12 16-12s12 4 16 12" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M6 38c4-6 8-10 18-10s14 4 18 10" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="24" cy="18" r="6" stroke="#3b82f6" stroke-width="2" fill="none"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-px bg-[var(--border)]"></div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 min-w-0">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="7" r="4" stroke="#717680" stroke-width="1.5"/><path d="M3 18c0-3.866 3.134-7 7-7s7 3.134 7 7" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">Khalid Al-Ansari</span>
+                <span class="text-[14px] text-[var(--text-secondary)]">•</span>
+                <span class="text-[16px] text-[var(--text-secondary)] truncate">Environmental Science</span>
+              </div>
+              <div class="flex items-center gap-6 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="10" rx="8" ry="5.5" stroke="#717680" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="#717680" stroke-width="1.5"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)] whitespace-nowrap">3.6k views</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4" stroke="#717680" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16h12" stroke="#717680" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <span class="text-[16px] text-[var(--text-secondary)]">1,021</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="col-lg-4 text-lg-center">
-          <a class="footer-link me-3" href="#home">Home</a>
-          <a class="footer-link me-3" href="#collections">Collections</a>
-          <a class="footer-link me-3" href="#about">About</a>
-          <a class="footer-link" href="#contact">Contact</a>
-        </div>
-        <div class="col-lg-4 text-lg-end social-icons">
-          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+
+        <!-- Pagination Dots -->
+        <div class="flex items-center justify-center gap-2">
+          <button class="w-4 h-4 rounded-full bg-[var(--brand)]"></button>
+          <button class="w-4 h-4 rounded-full bg-[#d7cdbe]"></button>
+          <button class="w-4 h-4 rounded-full bg-[#d7cdbe]"></button>
         </div>
       </div>
-      <hr class="border-secondary-subtle my-3" />
-      <p class="text-center mb-0 small">&copy; 2026 Mystic Charms - Kerala Ornaments. All rights reserved.</p>
+    </div>
+  </section>
+
+  <!-- ========== FULL-WIDTH IMAGE SECTION ========== -->
+  <section class="relative w-full overflow-hidden" style="aspect-ratio: 1728/820;">
+    <div class="absolute inset-0 bg-gradient-to-r from-[var(--brand)] via-[#5a0020] to-[var(--navy)] flex items-center justify-center">
+      <div class="text-center text-white px-8">
+        <h2 class="text-[48px] font-bold leading-[56px] mb-4">Advancing Science,<br>Preserving Knowledge</h2>
+        <p class="text-[20px] font-medium opacity-80">Qatar's premier scientific research repository</p>
+      </div>
+    </div>
+    <!-- Geometric overlay pattern -->
+    <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg,white 0,white 1px,transparent 0,transparent 50%);background-size:40px 40px;"></div>
+  </section>
+
+  <!-- ========== LATEST NEWS ========== -->
+  <section class="bg-white px-8 py-[88px] flex justify-center">
+    <div class="max-w-[1440px] w-full flex flex-col gap-10">
+
+      <div class="flex items-center justify-between flex-wrap gap-8">
+        <h2 class="flex-1 text-[32px] font-bold leading-[40px] tracking-[-0.32px]">Latest News and Updates</h2>
+        <a href="#" class="flex items-center gap-2 text-[16px] font-medium text-[var(--brand)] h-12 pl-6 pr-4 rounded-lg hover:bg-red-50 transition whitespace-nowrap">
+          View all
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- News Card 1 -->
+        <div class="flex flex-col gap-5 hover:opacity-90 transition cursor-pointer">
+          <div class="h-[315px] rounded-lg overflow-hidden bg-gradient-to-br from-[var(--teal-bg)] to-[var(--teal-soft)] flex items-center justify-center">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect x="12" y="8" width="40" height="48" rx="4" stroke="#42a89e" stroke-width="2" fill="none"/>
+              <path d="M20 20h24M20 28h24M20 36h16" stroke="#42a89e" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-5">
+            <div class="flex gap-1 items-center">
+              <span class="border border-[var(--text-subtle)] text-[var(--text-subtle)] text-[16px] px-1 py-1 rounded text-sm">General</span>
+              <span class="text-[var(--text-subtle)] text-[16px] px-3 py-1">16 Jan 2024</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[24px] font-medium leading-[32px] text-gray-900 tracking-[-0.32px] truncate">
+                HH the Amir Inaugurates National Archives of Qatar
+              </h3>
+              <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                HH the Amir Sheikh Tamim bin Hamad Al-Thani inaugurated the National Archives of Qatar
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Card 2 -->
+        <div class="flex flex-col gap-5 hover:opacity-90 transition cursor-pointer">
+          <div class="h-[315px] rounded-lg overflow-hidden bg-gradient-to-br from-blue-50 to-blue-200 flex items-center justify-center">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="22" stroke="#2563eb" stroke-width="2" fill="none"/>
+              <path d="M22 32c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="4" fill="#3b82f6"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-5">
+            <div class="flex gap-1 items-center">
+              <span class="border border-[var(--text-subtle)] text-[var(--text-subtle)] text-[16px] px-1 py-1 rounded text-sm">General</span>
+              <span class="text-[var(--text-subtle)] text-[16px] px-3 py-1">16 Jan 2024</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[24px] font-medium leading-[32px] text-gray-900 tracking-[-0.32px] truncate">
+                New Research Partnership with MIT Announced
+              </h3>
+              <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                Qatar Institute signs a landmark research collaboration agreement with Massachusetts Institute of Technology.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- News Card 3 -->
+        <div class="flex flex-col gap-5 hover:opacity-90 transition cursor-pointer">
+          <div class="h-[315px] rounded-lg overflow-hidden bg-gradient-to-br from-amber-50 to-amber-200 flex items-center justify-center">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M16 48V28l16-16 16 16v20" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="26" y="36" width="12" height="12" stroke="#d97706" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-5">
+            <div class="flex gap-1 items-center">
+              <span class="border border-[var(--text-subtle)] text-[var(--text-subtle)] text-[16px] px-1 py-1 rounded text-sm">General</span>
+              <span class="text-[var(--text-subtle)] text-[16px] px-3 py-1">22 Jan 2024</span>
+            </div>
+            <div class="flex flex-col gap-4">
+              <h3 class="text-[24px] font-medium leading-[32px] text-gray-900 tracking-[-0.32px] truncate">
+                Repository Surpasses 50,000 Downloads Milestone
+              </h3>
+              <p class="text-[18px] text-[var(--text-secondary)] leading-[26px] line-clamp-2">
+                The Qatar Scientific Research Repository celebrates its 50,000th document download since launch.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HIGHLIGHT / HERITAGE SECTION ========== -->
+  <section class="bg-[var(--sand)] px-8 py-[88px] flex justify-center">
+    <div class="max-w-[1440px] w-full flex flex-wrap gap-8 items-center">
+
+      <!-- Text side -->
+      <div class="flex-1 min-w-[300px] flex flex-col gap-10">
+        <div class="flex flex-col gap-6">
+          <h2 class="text-[32px] font-bold leading-[40px] tracking-[-0.32px]">
+            Dive into Qatar's Rich History<br>and Heritage
+          </h2>
+          <div class="flex flex-col gap-6 text-[var(--text-subtle)]">
+            <p class="text-[18px] leading-[26px]">
+              The Qatar National Archive is a building in Doha that organizes, preserves,<br>
+              and supervises documents and archives belonging to the Gulf state.
+            </p>
+            <ul class="list-disc pl-6 text-[16px] leading-[24px] space-y-2">
+              <li>The Qatar National Archive is a building in Doha that organizes</li>
+              <li>The Qatar National Archive is a building in Doha that organizes</li>
+              <li>The Qatar National Archive is a building in Doha that organizes</li>
+              <li>The Qatar National Archive is a building in Doha that organizes</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 bg-[var(--brand)] text-white text-[16px] font-medium h-12 pl-6 pr-4 rounded-lg hover:bg-[var(--brand-dark)] transition self-start whitespace-nowrap">
+          Contact us
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Image side -->
+      <div class="flex-1 min-w-[320px] rounded-lg overflow-hidden" style="aspect-ratio: 576/348;">
+        <div class="w-full h-full bg-gradient-to-br from-[var(--navy)] to-[#0a4a5e] flex items-center justify-center min-h-[300px]">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="10" y="20" width="60" height="44" rx="4" stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none"/>
+            <path d="M10 32h60" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+            <rect x="24" y="42" width="14" height="12" rx="1" fill="rgba(255,255,255,0.2)"/>
+            <rect x="42" y="36" width="20" height="18" rx="1" fill="rgba(255,255,255,0.15)"/>
+            <rect x="10" y="20" width="60" height="8" rx="2" fill="rgba(255,255,255,0.1)"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== IMPACT STATS ========== -->
+  <section class="bg-white px-8 py-[88px] flex justify-center">
+    <div class="max-w-[1440px] w-full flex flex-col gap-10">
+      <h2 class="text-[32px] font-bold leading-[40px] tracking-[-0.32px]">Our Impact Stats</h2>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <div class="bg-[var(--teal-bg)] relative overflow-hidden pt-8 pb-10 pl-14 pr-[72px] flex flex-col gap-3">
+          <!-- Decorative corner SVGs -->
+          <div class="absolute top-0 right-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M0 0h47L0 47V0z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M47 47H0l47-47v47z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <p class="text-[40px] font-semibold leading-[48px] text-[var(--brand)] tracking-[-0.32px]">12,408</p>
+          <p class="text-[24px] font-normal text-[var(--text-subtle)] leading-[32px] tracking-[-0.32px]">Open Access<br>Papers</p>
+        </div>
+
+        <div class="bg-[var(--teal-bg)] relative overflow-hidden pt-8 pb-10 pl-14 pr-[72px] flex flex-col gap-3">
+          <div class="absolute top-0 right-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M0 0h47L0 47V0z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M47 47H0l47-47v47z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <p class="text-[40px] font-semibold leading-[48px] text-[var(--brand)] tracking-[-0.32px]">8,120</p>
+          <p class="text-[24px] font-normal text-[var(--text-subtle)] leading-[32px] tracking-[-0.32px]">Open Access<br>Papers</p>
+        </div>
+
+        <div class="bg-[var(--teal-bg)] relative overflow-hidden pt-8 pb-10 pl-14 pr-[72px] flex flex-col gap-3">
+          <div class="absolute top-0 right-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M0 0h47L0 47V0z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M47 47H0l47-47v47z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <p class="text-[40px] font-semibold leading-[48px] text-[var(--brand)] tracking-[-0.32px]">45.2k</p>
+          <p class="text-[24px] font-normal text-[var(--text-subtle)] leading-[32px] tracking-[-0.32px]">Monthly Downloads</p>
+        </div>
+
+        <div class="bg-[var(--teal-bg)] relative overflow-hidden pt-8 pb-10 pl-14 pr-[72px] flex flex-col gap-3">
+          <div class="absolute top-0 right-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M0 0h47L0 47V0z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <div class="absolute bottom-0 left-0 w-[47px] h-[47px]">
+            <svg width="47" height="47" viewBox="0 0 47 47" fill="none"><path d="M47 47H0l47-47v47z" fill="#8acdc0" opacity="0.3"/></svg>
+          </div>
+          <p class="text-[40px] font-semibold leading-[48px] text-[var(--brand)] tracking-[-0.32px]">1,240</p>
+          <p class="text-[24px] font-normal text-[var(--text-subtle)] leading-[32px] tracking-[-0.32px]">Open Access<br>Papers</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-[var(--navy)] px-36 pt-20 pb-10">
+    <!-- Footer Columns -->
+    <div class="flex flex-wrap gap-8 mb-[72px]">
+
+      <!-- General -->
+      <div class="flex-1 min-w-[160px] flex flex-col gap-6">
+        <p class="text-white text-[20px] font-medium leading-[28px] tracking-[-0.32px]">General</p>
+        <div class="flex flex-col gap-4 text-[var(--text-tertiary)] text-[18px] leading-[26px]">
+          <a href="#" class="hover:text-white transition">About NAQ</a>
+          <a href="#" class="hover:text-white transition">Our Archives</a>
+          <a href="#" class="hover:text-white transition">Media Center</a>
+          <a href="#" class="hover:text-white transition">Latest News</a>
+          <a href="#" class="hover:text-white transition">Upcoming Events</a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="flex-1 min-w-[160px] flex flex-col gap-6">
+        <p class="text-white text-[20px] font-medium leading-[28px] tracking-[-0.32px]">Services</p>
+        <div class="flex flex-col gap-4 text-[var(--text-tertiary)] text-[18px] leading-[26px]">
+          <a href="#" class="hover:text-white transition">Library and Archives</a>
+          <a href="#" class="hover:text-white transition">Visit Request to Exhibition</a>
+          <a href="#" class="hover:text-white transition">Visit Request to Library</a>
+          <a href="#" class="hover:text-white transition">Membership Registration</a>
+          <a href="#" class="hover:text-white transition">Oral History</a>
+        </div>
+      </div>
+
+      <!-- How we help -->
+      <div class="flex-1 min-w-[160px] flex flex-col gap-6">
+        <p class="text-white text-[20px] font-medium leading-[28px] tracking-[-0.32px]">How we help</p>
+        <div class="flex flex-col gap-4 text-[var(--text-tertiary)] text-[18px] leading-[26px]">
+          <a href="#" class="hover:text-white transition">Request information</a>
+          <a href="#" class="hover:text-white transition">Request introductions</a>
+          <a href="#" class="hover:text-white transition">Request additional assistance</a>
+          <a href="#" class="hover:text-white transition">Find a partner</a>
+          <a href="#" class="hover:text-white transition">Investor Relations team</a>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="flex-1 min-w-[200px] flex flex-col gap-6">
+        <p class="text-white text-[20px] font-medium leading-[28px] tracking-[-0.32px]">Contact</p>
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-start gap-3">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-0.5"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" fill="#a4a7ae"/></svg>
+              <p class="text-[var(--text-tertiary)] text-[18px] leading-[26px] tracking-[-0.32px]">+974 1234 5678 | +974 4321 8765</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-0.5"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#a4a7ae"/></svg>
+              <p class="text-[var(--text-tertiary)] text-[18px] leading-[26px] tracking-[-0.32px]">gco.gov.qa</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" class="flex-shrink-0 mt-0.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#a4a7ae"/></svg>
+              <p class="text-[var(--text-tertiary)] text-[18px] leading-[26px] tracking-[-0.32px]">National Archives of Qatar<br>Jassim Bin Mohammed St, Doha, Qatar</p>
+            </div>
+          </div>
+          <a href="#" class="inline-flex items-center gap-2 bg-[var(--brand)] text-white text-[16px] font-medium h-12 pl-6 pr-4 rounded-lg hover:bg-[var(--brand-dark)] transition self-start whitespace-nowrap">
+            View map
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="border-t border-[#414651] pt-4 flex items-center justify-between flex-wrap gap-4">
+      <p class="text-[var(--text-tertiary)] text-[16px] leading-[24px] tracking-[-0.32px] whitespace-nowrap">
+        © 2026 Qatar. All rights reserved.
+      </p>
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-8 text-[var(--text-tertiary)] text-[16px] leading-[24px] tracking-[-0.32px]">
+          <a href="#" class="hover:text-white transition whitespace-nowrap">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Cookies</a>
+          <a href="#" class="hover:text-white transition whitespace-nowrap">Website accessibility</a>
+        </div>
+        <!-- Footer Logo -->
+        <div class="text-white font-bold text-[18px] opacity-70 whitespace-nowrap">NAQ</div>
+      </div>
     </div>
   </footer>
 
-  <!-- Product Details Offcanvas -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="productDetailsOffcanvas" aria-labelledby="productDetailsOffcanvasLabel">
-    <div class="offcanvas-header border-bottom">
-      <h5 class="offcanvas-title" id="productDetailsOffcanvasLabel">Product Details</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="product-detail-image mb-4">
-        <img id="detailImage" src="" alt="" class="img-fluid rounded-3 shadow-sm" />
-      </div>
-      <h4 id="detailTitle" class="mb-3" style="color: var(--kerala-maroon); font-family: 'Cinzel', serif;"></h4>
-      <p id="detailPrice" class="price-tag fs-4 mb-3"></p>
-      <div id="detailDescription" class="mb-4"></div>
-      <div id="detailSpecs" class="mb-4"></div>
-      <div class="d-grid gap-2">
-        <a href="#contact" class="btn btn-lux" data-bs-dismiss="offcanvas">Enquire Now</a>
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="offcanvas">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({
-      duration: 800,
-      once: true,
-      offset: 80
-    });
-
-    const filterButtons = document.querySelectorAll(".filter-btns .btn");
-    const productItems = document.querySelectorAll(".product-item");
-
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        filterButtons.forEach((btn) => btn.classList.remove("active"));
-        button.classList.add("active");
-
-        const filter = button.dataset.filter;
-
-        productItems.forEach((item) => {
-          const category = item.dataset.category;
-          if (filter === "all" || filter === category) {
-            item.classList.remove("hidden-card");
-          } else {
-            item.classList.add("hidden-card");
-          }
-        });
-      });
-    });
-
-    // Product Details Offcanvas Handler
-    const productDetailsOffcanvas = document.getElementById('productDetailsOffcanvas');
-    const viewDetailsButtons = document.querySelectorAll('.view-details-btn');
-
-    viewDetailsButtons.forEach((button) => {
-      button.addEventListener('click', function() {
-        const title = this.getAttribute('data-product-title');
-        const price = this.getAttribute('data-product-price');
-        const image = this.getAttribute('data-product-image');
-        const description = this.getAttribute('data-product-description');
-        const specs = this.getAttribute('data-product-specs');
-
-        // Populate offcanvas
-        document.getElementById('detailTitle').textContent = title;
-        document.getElementById('detailPrice').textContent = price;
-        document.getElementById('detailImage').src = image;
-        document.getElementById('detailImage').alt = title;
-        
-        // Set description
-        const descElement = document.getElementById('detailDescription');
-        descElement.innerHTML = `<p class="text-secondary fs-5">${description}</p>`;
-        
-        // Set specifications
-        const specsElement = document.getElementById('detailSpecs');
-        specsElement.innerHTML = `
-          <h6><i class="bi bi-info-circle me-2"></i>Product Details</h6>
-          <p>${specs}</p>
-        `;
-      });
-    });
-
-    // Contact Form Submission Handler using FormSubmit.co
-    // FormSubmit.co is free and requires no signup - works immediately!
-    const contactForm = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
-    const submitBtn = document.getElementById('submitBtn');
-    const spinner = submitBtn.querySelector('.spinner-border');
-
-    // Set the redirect URL to current page with success parameter
-    const nextInput = contactForm.querySelector('input[name="_next"]');
-    nextInput.value = window.location.href + '?success=true';
-
-    contactForm.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      
-      // Show loading state
-      submitBtn.disabled = true;
-      spinner.classList.remove('d-none');
-      formMessage.classList.add('d-none');
-
-      // Create FormData object
-      const formData = new FormData(contactForm);
-
-      try {
-        // Send email using FormSubmit.co API
-        const response = await fetch(contactForm.action, {
-          method: 'POST',
-          body: formData,
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-
-        const result = await response.json();
-
-        if (response.ok && result.success) {
-          // Success
-          formMessage.className = 'alert alert-success mb-3';
-          formMessage.innerHTML = '<i class="bi bi-check-circle me-2"></i>Thank you! Your enquiry has been sent successfully to jithinraj.k97@gmail.com. We will contact you soon.';
-          formMessage.classList.remove('d-none');
-          contactForm.reset();
-          
-          // Scroll to message
-          formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-          throw new Error(result.message || 'Failed to send message');
-        }
-      } catch (error) {
-        // Error
-        console.error('Form submission error:', error);
-        formMessage.className = 'alert alert-danger mb-3';
-        formMessage.innerHTML = '<i class="bi bi-exclamation-circle me-2"></i>Sorry, there was an error sending your message. Please try again or contact us directly at jithinraj.k97@gmail.com';
-        formMessage.classList.remove('d-none');
-        
-        // Scroll to message
-        formMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } finally {
-        // Reset loading state
-        submitBtn.disabled = false;
-        spinner.classList.add('d-none');
-      }
-    });
-
-    // Check if form was submitted successfully (from redirect)
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('success') === 'true') {
-      formMessage.className = 'alert alert-success mb-3';
-      formMessage.innerHTML = '<i class="bi bi-check-circle me-2"></i>Thank you! Your enquiry has been sent successfully. We will contact you soon.';
-      formMessage.classList.remove('d-none');
-      // Clean URL
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-  </script>
 </body>
 </html>
